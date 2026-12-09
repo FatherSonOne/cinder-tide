@@ -1,4 +1,4 @@
-"""Build the Mooring traverse from the Tide approach clip and canyon plate."""
+"""Build the Mooring traverse from the Tide threshold and canyon plates."""
 
 import argparse
 from math import cos, sin
@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 
 WIDTH, HEIGHT, FPS, DURATION = 1280, 720, 24, 14
-RING = '4423092f-941a-4fa5-8f96-cdc6d99851d5'
+RING = 'ae949d32-11ca-4ed4-895b-b059ca466c72_0'
 CANYON = '3e1274d6-42dc-411c-8c4c-474052abe49b_2'
 X, Y = np.meshgrid(np.linspace(0, 1, WIDTH, dtype=np.float32),
                    np.linspace(0, 1, HEIGHT, dtype=np.float32))
@@ -23,39 +23,51 @@ def ease(start, end, value):
     return step * step * (3 - 2 * step)
 
 
-def read_clip(folder, identifier, size, seconds):
-    source = sorted(folder.glob(f'*{identifier}_0*.mp4'))[0]
-    data = subprocess.check_output([
-        'ffmpeg', '-v', 'error', '-i', str(source), '-t', str(seconds), '-an',
-        '-vf', f'fps={FPS},scale={size[0]}:{size[1]}', '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'
-    ])
-    return np.frombuffer(data, np.uint8).reshape((-1, size[1], size[0], 3))
+def threshold_layer(source):
+    path, = source.glob(f'*{RING}.png')
+    with Image.open(path) as image:
+        layer = image.convert('RGBA')
+    # Trace the inner lip in coordinates of the 960 × 538 reference plate.
+    # The two small figures remain on the near side of the opening.
+    opening = [(541,93),(560,95),(576,100),(591,107),(605,116),(618,128),
+               (629,142),(638,157),(645,175),(649,192),(650,209),(648,227),
+               (643,245),(635,263),(624,280),(612,293),(597,305),(580,314),
+               (558,321),(555,313),(552,311),(550,314),(552,321),(523,321),
+               (522,311),(520,309),(518,313),(518,320),(501,316),(479,306),
+               (464,292),(451,275),(442,255),(436,235),(433,213),(434,191),
+               (440,168),(449,147),(461,130),(475,117),(492,106),(511,98),(527,94)]
+    alpha = Image.new('L', layer.size, 255)
+    ImageDraw.Draw(alpha).polygon([(round(x * layer.width / 960), round(y * layer.height / 538))
+                                   for x, y in opening], fill=0)
+    layer.putalpha(alpha.filter(ImageFilter.GaussianBlur(.7)))
+    return layer
 
 
-def camera_frame(clip, at, scale, subject, screen):
-    index = min(len(clip) - 1, round(at * FPS))
-    image = Image.fromarray(clip[index])
-    source_x = subject[0] * image.width - screen[0] * WIDTH / scale
-    source_y = subject[1] * image.height - screen[1] * HEIGHT / scale
-    return image.transform((WIDTH, HEIGHT), Image.Transform.AFFINE,
-                           (1 / scale, 0, source_x, 0, 1 / scale, source_y),
-                           Image.Resampling.BICUBIC, fillcolor=(11, 13, 11))
-
-
-def ring_frame(clip, time):
-    approach = ease(1.65, 4.0, time)
-    return camera_frame(clip, min(3.18, .06 + .85 * time), 1.034 + .45 * approach,
-                        (.50 + .145 * approach, .50 - .018 * approach), (.50, .50))
+def through_opening(layer, tower, time):
+    # Inverse depth tends to zero at the ring plane. Every point on the rim
+    # expands away from the same optical axis; the tower is already behind it.
+    depth = max(0, 1 - .105 * time - .018 * time ** 2)
+    if depth == 0:
+        return tower
+    inverse_scale = depth * layer.width / (WIDTH * 1.055)
+    focus_x, focus_y = layer.width * 541 / 960, layer.height * 207 / 538
+    view = layer.transform((WIDTH, HEIGHT), Image.Transform.AFFINE,
+                           (inverse_scale, 0, focus_x - WIDTH * .56 * inverse_scale,
+                            0, inverse_scale, focus_y - HEIGHT * .39 * inverse_scale),
+                           Image.Resampling.BICUBIC)
+    tower.paste(view, mask=view.getchannel('A'))
+    return tower
 
 
 def tower_frame(plate, time):
-    tilt = ease(4.24, 7.18, time)
+    approach = ease(0, 5.15, time)
+    tilt = ease(4.8, 7.72, time)
     down = ease(5.35, 10.2, time)
     pitch = .203 * tilt - .046 * down
-    zoom = 1.24 + .34 * tilt + .25 * down
+    zoom = .77 + .47 * approach + .34 * tilt + .25 * down
     focal = 1050 * zoom
     source_focal = plate.width * .67
-    cx, cy = (.57 + .073 * down) * plate.width, (.355 + .165 * down) * plate.height
+    cx, cy = (.64 - .07 * approach + .073 * down) * plate.width, (.355 + .165 * down) * plate.height
     s, c = sin(pitch), cos(pitch)
     denominator = c + s * HEIGHT / (2 * focal)
     dy = -s / focal
@@ -71,39 +83,6 @@ def tower_frame(plate, time):
         0,
         dy / denominator,
     ), Image.Resampling.BICUBIC, fillcolor=(24, 21, 19))
-
-
-def rim_texture(clip):
-    frame = Image.fromarray(clip[round(3.05 * FPS)])
-    face = frame.crop((1011, 58, 1258, 477))
-    # Mirror the basalt so the camera can travel along it without a repeated edge.
-    texture = Image.new('RGB', (face.width * 2, face.height))
-    texture.paste(face, (0, 0))
-    texture.paste(face.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (face.width, 0))
-    return np.asarray(texture.resize((WIDTH, HEIGHT), Image.Resampling.BICUBIC), dtype=np.float32)
-
-
-def pass_rim(background, basalt, time):
-    progress = ease(2.96, 5.12, time)
-    # Both edges belong to one thick, near-field jamb. At the hidden splice it
-    # covers the frame. The approach and canyon plates never overlap on screen.
-    left = 1.23 - 2.86 * progress
-    right = left + .46 + 1.17 * sin(np.pi * progress) ** 2
-    curve = .13 * (Y - .53) ** 2 + .036 * (Y - .5) + .007 * np.sin(Y * 35)
-    depth = (X - left - curve) / max(.1, right - left)
-    coverage = np.clip(np.minimum(depth, 1 - depth) * 560 + .5, 0, 1)
-    if not np.any(coverage):
-        return background
-
-    sample_x = np.clip(depth * (WIDTH - 1), 0, WIDTH - 1).astype(np.int32)
-    sample_y = np.clip((Y + .04 * (1 - progress)) * (HEIGHT - 1), 0, HEIGHT - 1).astype(np.int32)
-    surface = basalt[sample_y, sample_x] * (.64 + .23 * np.cos((depth - .5) * 2))[:, :, None]
-    bevel = np.exp(-((depth - .98) / .018) ** 2) + .38 * np.exp(-((depth - .05) / .051) ** 2)
-    weathering = .63 + .37 * np.cos(Y * 21 + time * .9) ** 2
-    surface += (bevel * weathering)[:, :, None] * EMBER * .85
-    alpha = coverage[:, :, None]
-    frame = np.asarray(background) * (1 - alpha) + surface * alpha
-    return Image.fromarray(np.clip(frame, 0, 255).astype(np.uint8))
 
 
 def rupture_plates(frame):
@@ -172,11 +151,10 @@ def break_open(frame, plates, sparks, time):
 
 
 def render(source, destination):
-    ring = read_clip(source, RING, (1280, 720), 3.35)
+    ring = threshold_layer(source)
     source_plate, = source.glob(f'*{CANYON}.png')
     with Image.open(source_plate) as image:
         canyon = image.convert('RGB')
-    basalt = rim_texture(ring)
     last_tower = tower_frame(canyon, 10.2)
     plates = rupture_plates(last_tower)
     rng = random.Random(72)
@@ -190,13 +168,8 @@ def render(source, destination):
     with writer.stdin as pipe:
         for number in range(DURATION * FPS):
             time = number / FPS
-            if time < 2.96:
-                image = ring_frame(ring, time)
-            elif time < 5.12:
-                plate = ring_frame(ring, time) if time < 4.03 else tower_frame(canyon, time)
-                image = pass_rim(plate, basalt, time)
-            elif time < 10.2:
-                image = tower_frame(canyon, time)
+            if time < 10.2:
+                image = through_opening(ring, tower_frame(canyon, time), time)
             else:
                 image = break_open(last_tower, plates, sparks, time)
             pipe.write(image.tobytes())
