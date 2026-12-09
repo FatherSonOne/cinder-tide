@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinder Tide · Brand Atlas</title>
+  <style>
+    @font-face {
+      font-family: Schibsted;
+      src: url("../fonts/schibsted-grotesk-latin-var.woff2") format("woff2");
+      font-weight: 400 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: JetBrains;
+      src: url("../fonts/jetbrains-mono-latin-var.woff2") format("woff2");
+      font-weight: 100 800;
+      font-display: swap;
+    }
+    @page { size: letter portrait; margin: 0; }
+    :root {
+      --black: #000000;
+      --clay: #D16639;
+      --kiln: #CA4B2E;
+      --ember: #FF8B4A;
+      --sage: #93B789;
+      --paper: #FBF5EA;
+      --ground: #100D0B;
+      --line: #9D8A79;
+      --mono: JetBrains, "Courier New", monospace;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { background: #C4B7A8; }
+    body { margin: 0; color: var(--ground); font: 9.6pt/1.4 Schibsted, Arial, sans-serif; }
+    figure, h1, h2, h3, p { margin: 0; }
+    img { display: block; width: 100%; }
+    .sheet { position: relative; margin: auto; width: 8.5in; height: 11in; padding: .47in .52in; background: var(--paper); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .sheet + .sheet { break-before: page; }
+    .atlas-header, .atlas-footer { display: flex; justify-content: space-between; align-items: center; font: 7.6pt/1.35 var(--mono); letter-spacing: .065em; }
+    .atlas-header { padding: .08in 0 .12in; border-bottom: 1px solid var(--line); }
+    .atlas-header strong { font-weight: 700; }
+    .atlas-footer { position: absolute; bottom: .37in; left: .52in; right: .52in; border-top: 1px solid var(--line); padding-top: .11in; }
+    .atlas-footer a { color: inherit; text-underline-offset: .18em; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.02; letter-spacing: -.06em; }
+    h1 { margin: .16in 0 .07in -.06in; font-size: 71pt; }
+    h1 em { color: #8F2F1C; }
+    .deck { font-size: 13.3pt; max-width: 6.28in; }
+    .hero { margin-top: .2in; }
+    .hero img { height: 4.25in; object-fit: contain; background: #10100E; }
+    figcaption { font: 7.4pt/1.45 var(--mono); margin-top: .07in; }
+    h3 { font-size: 13.5pt; letter-spacing: -.025em; }
+    .palette { margin-top: .22in; }
+    .swatches { display: grid; grid-template-columns: repeat(5, 1fr); margin: .09in 0 .12in; padding: 0; gap: .06in; list-style: none; }
+    .swatches li { min-height: .78in; display: flex; flex-direction: column; justify-content: end; padding: .08in; background: var(--tone); color: var(--black); }
+    .swatches li.dark { color: var(--paper); }
+    .swatches strong { font-size: 9.8pt; line-height: 1.15; }
+    .swatches code { font: 8pt/1.5 var(--mono); }
+    .swatches small { font-size: 7.8pt; }
+    .balance { display: flex; height: .12in; margin-block: .08in .05in; border: 1px solid var(--line); }
+    .balance span { flex: var(--share); background: var(--tone); }
+    .fine { font-size: 8.35pt; }
+    .atlas-subtitle { margin-block: .19in .14in; font-size: 45pt; }
+    .plates { display: grid; grid-template-columns: 1fr 1fr; gap: .18in; }
+    .plates img { aspect-ratio: 16 / 9; object-fit: cover; }
+    .application { display: grid; grid-template-columns: 1fr 1.2fr; gap: .24in; margin-top: .25in; }
+    .application h3 { margin-bottom: .07in; }
+    .application p + p { margin-top: .08in; }
+    table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+    th, td { padding: .049in .04in; border-bottom: 1px solid #C9BBAA; text-align: left; }
+    th:last-child, td:last-child { text-align: right; }
+    .application .fine { margin-top: .07in; }
+    .example { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .14in; margin-top: .24in; border-left: .06in solid var(--clay); padding: .15in .18in; color: var(--paper); background: var(--black); }
+    .example strong { display: block; font: 20pt/1.1 var(--serif); }
+    .example p { margin-top: .045in; color: var(--sage); font-size: 8.8pt; }
+    .example span { padding: .08in .12in; background: var(--ember); color: var(--black); font-size: 8.6pt; font-weight: 750; }
+    .example-label { margin-top: .06in; }
+    .source { margin-top: .15in; }
+    @media screen { .sheet + .sheet { margin-top: 1rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <article class="sheet" aria-labelledby="atlas-title">
+    <header class="atlas-header"><strong>QUANTUM ECOSYSTEMS</strong><span>BRAND ATLAS / QNTM–MOORING</span></header>
+    <h1 id="atlas-title">Cinder <em>Tide.</em></h1>
+    <p class="deck">Fire in the seam, black in the water, and sage where the shore begins to grow again.</p>
+    <figure class="hero">
+      <img src="../media/inlet.webp" alt="An orange seam lights a monumental dark ring rising above black tidal water.">
+      <figcaption>The Inlet / The ring sets the balance of black water and concentrated heat.</figcaption>
+    </figure>
+    <section class="palette" aria-labelledby="palette-title">
+      <h3 id="palette-title">The palette</h3>
+      <ul class="swatches">
+        <li style="--tone:var(--clay)"><strong>Fired Clay</strong><code>#D16639</code><small>Warm surfaces</small></li>
+        <li style="--tone:var(--kiln)"><strong>Kiln Red</strong><code>#CA4B2E</code><small>Graphic accent</small></li>
+        <li style="--tone:var(--ember)"><strong>Ember Orange</strong><code>#FF8B4A</code><small>Light and action</small></li>
+        <li class="dark" style="--tone:var(--black)"><strong>Black</strong><code>#000000</code><small>Ground</small></li>
+        <li style="--tone:var(--sage)"><strong>Sage</strong><code>#93B789</code><small>Cool accent</small></li>
+      </ul>
+      <div class="balance" aria-hidden="true">
+        <span style="--share:70;--tone:var(--black)"></span><span style="--share:12;--tone:var(--clay)"></span><span style="--share:10;--tone:var(--kiln)"></span><span style="--share:5;--tone:var(--ember)"></span><span style="--share:3;--tone:var(--sage)"></span>
+      </div>
+      <p class="fine">Suggested area for a dark composition. Black 70%, Fired Clay 12%, Kiln Red 10%, Ember Orange 5%, Sage 3%.</p>
+    </section>
+    <footer class="atlas-footer"><span>CINDER TIDE / PALETTE STUDY</span><span>01 / THE PALETTE</span></footer>
+  </article>
+
+  <article class="sheet" aria-labelledby="application-title">
+    <header class="atlas-header"><strong>QUANTUM ECOSYSTEMS</strong><span>CINDER TIDE</span></header>
+    <h2 class="atlas-subtitle" id="application-title">Heat, then regrowth.</h2>
+    <div class="plates">
+      <figure>
+        <img src="../media/traverse-descent.webp" alt="Layered gray galleries curve around a vertical orange shaft.">
+        <figcaption>Descent / Fired Clay warms the gallery walls. Ember Orange marks the open shaft.</figcaption>
+      </figure>
+      <figure>
+        <img src="../media/regrowth.webp" alt="A small green shoot and moss emerge between pieces of cooled black basalt.">
+        <figcaption>Return / Sage appears in the first growth between pieces of cooled basalt.</figcaption>
+      </figure>
+    </div>
+    <div class="application">
+      <section aria-labelledby="usage-title">
+        <h3 id="usage-title">Use in layout</h3>
+        <p><strong>Base.</strong> Give Black the largest fields. Use Paper <strong>#FBF5EA</strong>, the journey’s supporting neutral, for light pages and text over Black.</p>
+        <p><strong>Heat.</strong> Give Fired Clay room to carry a warm surface. Use Kiln Red on fine graphic details and Ember Orange on a focal edge or action.</p>
+        <p><strong>Regrowth.</strong> Reserve Sage for smaller areas and secondary signals after the warm accents.</p>
+      </section>
+      <section aria-labelledby="contrast-title">
+        <h3 id="contrast-title">Measured contrast</h3>
+        <table aria-label="Foreground and background contrast ratios">
+          <thead><tr><th scope="col">Foreground</th><th scope="col">Background</th><th scope="col">Ratio</th></tr></thead>
+          <tbody>
+            <tr><td>Paper</td><td>Black</td><td>19.35:1</td></tr>
+            <tr><td>Black</td><td>Fired Clay</td><td>5.67:1</td></tr>
+            <tr><td>Black</td><td>Kiln Red</td><td>4.56:1</td></tr>
+            <tr><td>Black</td><td>Ember Orange</td><td>9.04:1</td></tr>
+            <tr><td>Sage</td><td>Black</td><td>9.38:1</td></tr>
+            <tr><td>Paper</td><td>Kiln Red</td><td>4.25:1</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">Use Black for small type on Kiln Red. Measure any text placed directly on the image at its intended position.</p>
+      </section>
+    </div>
+    <div class="example" aria-label="Example of the palette applied to a journey link">
+      <div><strong>Enter the Mooring</strong><p>Follow the seam across the inlet.</p></div>
+      <span>View the journey ↗</span>
+    </div>
+    <p class="fine example-label">Example layout with Paper text, a Sage note and an Ember Orange action on Black.</p>
+    <p class="fine source">Swatches match the Cinder Tide palette section. Images are from the QNTM–Mooring journey.</p>
+    <footer class="atlas-footer"><a href="https://tide.qntmecos.com/#palette">TIDE.QNTMECOS.COM / PALETTE</a><span>02 / APPLICATION</span></footer>
+  </article>
+</main>
+</body>
+</html>
