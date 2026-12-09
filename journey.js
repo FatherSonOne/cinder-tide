@@ -18,6 +18,10 @@
     return { section, link, movie: setupMovie(frame), start, end };
   });
   const flight = setupMovie(traverseStage.querySelector('[data-scrub-src]'));
+  const hero = document.querySelector('.hero');
+  const loop = hero.querySelector('.inlet-loop');
+  const portrait = matchMedia('(max-width: 650px)');
+  let heroVisible = false;
 
   let scheduled = false;
   let enabled;
@@ -25,6 +29,33 @@
   let currentLink;
 
   try { override = localStorage.getItem('cinder-tide-motion'); } catch {}
+
+  function updateHero() {
+    if (!enabled || !heroVisible || document.hidden) {
+      loop.pause();
+      if (!enabled && loop.hasAttribute('src')) {
+        loop.classList.remove('is-playing');
+        loop.removeAttribute('src');
+        loop.load();
+      }
+      return;
+    }
+    const file = portrait.matches ? 'media/inlet-loop-portrait.mp4' : 'media/inlet-loop.mp4';
+    if (loop.getAttribute('src') !== file) {
+      loop.classList.remove('is-playing');
+      loop.src = file;
+    }
+    loop.play().catch(() => {});
+  }
+
+  loop.addEventListener('playing', () => loop.classList.add('is-playing'));
+  loop.addEventListener('error', () => loop.classList.remove('is-playing'));
+  new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    updateHero();
+  }).observe(hero);
+  portrait.addEventListener('change', updateHero);
+  document.addEventListener('visibilitychange', updateHero);
 
   function setupMovie(frame) {
     const video = frame.querySelector('video');
@@ -128,6 +159,7 @@
 
   function setMotion(on) {
     enabled = on;
+    updateHero();
     root.dataset.motion = on ? 'on' : 'off';
     root.dataset.flight = root.dataset.motion;
     button.setAttribute('aria-pressed', String(on));

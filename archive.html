@@ -8,6 +8,7 @@
   <title>Tide Archive / Cinder Tide</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="archive.css">
+  <script defer src="archive.js"></script>
 </head>
 <body class="archive-page">
   <a class="skip" href="#main">Skip to the archive</a>
@@ -23,8 +24,8 @@
       <div class="wrap archive-intro">
         <p class="eyebrow"><span class="line"></span>Cinder Tide</p>
         <h1 id="archive-title">Tide<br><em>archive.</em></h1>
-        <p>Alternate views of the Mooring, from the first glow at the waterline to the fragments left by the rupture.</p>
-        <a class="round-link" href="#waterline"><span aria-hidden="true">↓</span> Explore the plates</a>
+        <p>34 films from Mooring and Tide, from the first glow at the waterline to the shore after the rupture.</p>
+        <a class="round-link" href="#waterline"><span aria-hidden="true">↓</span> Explore the films</a>
       </div>
     </section>
 
@@ -43,12 +44,59 @@
           <div><p class="eyebrow"><span class="line"></span>01 / Waterline</p><h2 id="waterline-title">The cut<br>through <em>stone.</em></h2></div>
           <p>From the inlet, the Mooring reads first as a reflection. Up close, the orange rim is set directly into the cliff.</p>
         </div>
-        <div class="archive-grid archive-wide">
-          <figure class="archive-plate"><img src="media/atlas/causeway.webp" alt="A flooded causeway runs toward the monumental orange-edged ring" width="1456" height="816" loading="lazy"><figcaption>The causeway at low water</figcaption></figure>
-          <figure class="archive-plate archive-motion"><video controls muted playsinline preload="none" poster="media/atlas/passage.webp" aria-label="Play the rim reflected in the inlet"><source src="media/atlas/passage.mp4" type="video/mp4"></video><figcaption>Film / Light on the water</figcaption></figure>
-          <figure class="archive-plate"><img src="media/atlas/waterline.webp" alt="The orange ring reflected across a flat dark inlet" width="1456" height="816" loading="lazy"><figcaption>Ring and reflection</figcaption></figure>
-          <figure class="archive-plate"><img src="media/atlas/cut-stone.webp" alt="A narrow orange seam in a ring cut out of a high basalt wall" width="1456" height="816" loading="lazy"><figcaption>The rim cut into basalt</figcaption></figure>
+        <div class="film-feed" aria-label="Waterline films">
+          <figure class="film-screen">
+            <video controls playsinline preload="none" poster="media/films/through-the-basalt-gate.webp" src="media/films/through-the-basalt-gate.mp4" aria-label="Through the basalt gate"></video>
+            <figcaption aria-live="polite"><strong>Through the basalt gate</strong><span>Tide</span></figcaption>
+          </figure>
+          <div class="film-program"><h3>Film selection <small>09 films</small></h3>
+            <ol>
+              <li><a class="film-choice" href="media/films/through-the-basalt-gate.mp4" aria-current="true">
+                <img src="media/films/through-the-basalt-gate.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Through the basalt gate</strong><small>Tide</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/atlas/passage.mp4">
+                <img src="media/atlas/passage.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Light on the water</strong><small>Tide</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/the-lifted-sill.mp4">
+                <img src="media/films/the-lifted-sill.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>The lifted sill</strong><small>Mooring</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/ring-of-fire.mp4">
+                <img src="media/films/ring-of-fire.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Ring of fire</strong><small>Mooring</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/crimson-crescent.mp4">
+                <img src="media/films/crimson-crescent.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Crimson crescent</strong><small>Mooring</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/foot-of-the-arc.mp4">
+                <img src="media/films/foot-of-the-arc.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Foot of the arc</strong><small>Mooring</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/the-flooded-causeway.mp4">
+                <img src="media/films/the-flooded-causeway.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>The flooded causeway</strong><small>Tide</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/rim-in-the-chamber.mp4">
+                <img src="media/films/rim-in-the-chamber.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Rim in the chamber</strong><small>Mooring</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/eclipse-above-the-inlet.mp4">
+                <img src="media/films/eclipse-above-the-inlet.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Eclipse above the inlet</strong><small>Mooring</small></span>
+              </a></li>
+            </ol>
+          </div>
         </div>
+        <details class="film-stills"><summary>View 3 image plates</summary>
+          <div class="archive-grid">
+            <figure class="archive-plate"><img src="media/atlas/causeway.webp" alt="A flooded causeway runs toward the monumental orange-edged ring" width="1456" height="816" loading="lazy"><figcaption>The causeway at low water</figcaption></figure>
+            <figure class="archive-plate"><img src="media/atlas/waterline.webp" alt="The orange ring reflected across a flat dark inlet" width="1456" height="816" loading="lazy"><figcaption>Ring and reflection</figcaption></figure>
+            <figure class="archive-plate"><img src="media/atlas/cut-stone.webp" alt="A narrow orange seam in a ring cut out of a high basalt wall" width="1456" height="816" loading="lazy"><figcaption>The rim cut into basalt</figcaption></figure>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -58,12 +106,51 @@
           <div><p class="eyebrow"><span class="line"></span>02 / Shaft</p><h2 id="shaft-title">Built around<br><em>the heat.</em></h2></div>
           <p>Walkways curl around the core. Look over the railing and the light continues down through the steam.</p>
         </div>
-        <div class="archive-grid archive-shaft-grid">
-          <figure class="archive-plate archive-lookout"><img src="media/atlas/lookout.webp" alt="Round galleries overlook a deep ravine with a thread of orange light" width="1456" height="816" loading="lazy"><figcaption>West galleries above the ravine</figcaption></figure>
-          <figure class="archive-plate archive-motion"><video controls muted playsinline preload="none" poster="media/atlas/shaft.webp" aria-label="Play the geothermal tower elevation study"><source src="media/atlas/shaft.mp4" type="video/mp4"></video><figcaption>Film / Tower elevation</figcaption></figure>
-          <figure class="archive-plate"><img src="media/atlas/galleries.webp" alt="Two cantilevered concrete walks curve into the geothermal ravine" width="1456" height="816" loading="lazy"><figcaption>Underside of the galleries</figcaption></figure>
-          <figure class="archive-plate archive-elevation"><img src="media/atlas/elevation.webp" alt="A full-height view of the orange tower core and stacked galleries" width="960" height="1200" loading="lazy"><figcaption>The full height of the core</figcaption></figure>
+        <div class="film-feed" aria-label="Shaft films">
+          <figure class="film-screen">
+            <video controls playsinline preload="none" poster="media/films/descent-into-the-ravine.webp" src="media/films/descent-into-the-ravine.mp4" aria-label="Descent into the ravine"></video>
+            <figcaption aria-live="polite"><strong>Descent into the ravine</strong><span>Mooring</span></figcaption>
+          </figure>
+          <div class="film-program"><h3>Film selection <small>07 films</small></h3>
+            <ol>
+              <li><a class="film-choice" href="media/films/descent-into-the-ravine.mp4" aria-current="true">
+                <img src="media/films/descent-into-the-ravine.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Descent into the ravine</strong><small>Mooring</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/atlas/shaft.mp4">
+                <img src="media/atlas/shaft.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Tower elevation</strong><small>Tide</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/the-geothermal-seam.mp4">
+                <img src="media/films/the-geothermal-seam.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>The geothermal seam</strong><small>Mooring</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/terraces-of-the-core.mp4">
+                <img src="media/films/terraces-of-the-core.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Terraces of the core</strong><small>Mooring</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/the-lacquer-basin.mp4">
+                <img src="media/films/the-lacquer-basin.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>The lacquer basin</strong><small>Mooring</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/contours-of-the-canyon.mp4">
+                <img src="media/films/contours-of-the-canyon.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Contours of the canyon</strong><small>Mooring</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/garden-bridge.mp4">
+                <img src="media/films/garden-bridge.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Garden bridge</strong><small>Mooring</small></span>
+              </a></li>
+            </ol>
+          </div>
         </div>
+        <details class="film-stills"><summary>View 3 image plates</summary>
+          <div class="archive-grid">
+            <figure class="archive-plate archive-lookout"><img src="media/atlas/lookout.webp" alt="Round galleries overlook a deep ravine with a thread of orange light" width="1456" height="816" loading="lazy"><figcaption>West galleries above the ravine</figcaption></figure>
+            <figure class="archive-plate"><img src="media/atlas/galleries.webp" alt="Two cantilevered concrete walks curve into the geothermal ravine" width="1456" height="816" loading="lazy"><figcaption>Underside of the galleries</figcaption></figure>
+            <figure class="archive-plate archive-elevation"><img src="media/atlas/elevation.webp" alt="A full-height view of the orange tower core and stacked galleries" width="960" height="1200" loading="lazy"><figcaption>The full height of the core</figcaption></figure>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -73,11 +160,62 @@
           <div><p class="eyebrow"><span class="line"></span>03 / Debris</p><h2 id="debris-title">What broke<br><em>loose.</em></h2></div>
           <p>A view of the rupture from across the water, followed by a close study of the stone it threw clear.</p>
         </div>
-        <div class="archive-grid archive-debris-grid">
-          <figure class="archive-plate archive-feature"><video controls muted playsinline preload="none" poster="media/atlas/break.webp" aria-label="Play the ring breaking apart and sending debris across the water"><source src="media/atlas/break.mp4" type="video/mp4"></video><figcaption>Film / Rupture seen from the inlet</figcaption></figure>
-          <figure class="archive-plate"><img src="media/atlas/fragments.webp" alt="Separate fragments of orange-lit basalt suspended against black" width="1344" height="896" loading="lazy"><figcaption>Fragments of the rim</figcaption></figure>
-          <figure class="archive-plate"><img src="media/atlas/caldera.webp" alt="Stone segments fan out around a circular opening above a pale cloud of steam" width="1456" height="816" loading="lazy"><figcaption>The opening as the rim falls away</figcaption></figure>
+        <div class="film-feed" aria-label="Debris films">
+          <figure class="film-screen">
+            <video controls playsinline preload="none" poster="media/atlas/break.webp" src="media/atlas/break.mp4" aria-label="Rupture from the inlet"></video>
+            <figcaption aria-live="polite"><strong>Rupture from the inlet</strong><span>Tide</span></figcaption>
+          </figure>
+          <div class="film-program"><h3>Film selection <small>10 films</small></h3>
+            <ol>
+              <li><a class="film-choice" href="media/atlas/break.mp4" aria-current="true">
+                <img src="media/atlas/break.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Rupture from the inlet</strong><small>Tide</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/the-suspended-core.mp4">
+                <img src="media/films/the-suspended-core.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>The suspended core</strong><small>Tide</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/the-stone-wheel.mp4">
+                <img src="media/films/the-stone-wheel.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>The stone wheel</strong><small>Tide</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/the-opening-in-smoke.mp4">
+                <img src="media/films/the-opening-in-smoke.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>The opening in smoke</strong><small>Mooring</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/aperture-in-motion.mp4">
+                <img src="media/films/aperture-in-motion.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Aperture in motion</strong><small>Mooring / Tide</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/the-broken-crescent.mp4">
+                <img src="media/films/the-broken-crescent.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>The broken crescent</strong><small>Mooring / Tide</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/ignition-at-water-level.mp4">
+                <img src="media/films/ignition-at-water-level.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Ignition at water level</strong><small>Tide</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/ignition-extended.mp4">
+                <img src="media/films/ignition-extended.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Ignition extended</strong><small>Tide</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/radial-furnace.mp4">
+                <img src="media/films/radial-furnace.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Radial furnace</strong><small>Tide</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/fragments-of-enamel.mp4">
+                <img src="media/films/fragments-of-enamel.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Fragments of enamel</strong><small>Mooring</small></span>
+              </a></li>
+            </ol>
+          </div>
         </div>
+        <details class="film-stills"><summary>View 2 image plates</summary>
+          <div class="archive-grid">
+            <figure class="archive-plate"><img src="media/atlas/fragments.webp" alt="Separate fragments of orange-lit basalt suspended against black" width="1344" height="896" loading="lazy"><figcaption>Fragments of the rim</figcaption></figure>
+            <figure class="archive-plate"><img src="media/atlas/caldera.webp" alt="Stone segments fan out around a circular opening above a pale cloud of steam" width="1456" height="816" loading="lazy"><figcaption>The opening as the rim falls away</figcaption></figure>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -87,11 +225,54 @@
           <div><p class="eyebrow"><span class="line"></span>04 / After the heat</p><h2 id="after-title">The water<br><em>settles.</em></h2></div>
           <p>Only a trace of orange remains across the flats. The far shore returns as the fog thins.</p>
         </div>
-        <div class="archive-grid archive-after-grid">
-          <figure class="archive-plate archive-feature"><video controls muted playsinline preload="none" poster="media/atlas/ebb.webp" aria-label="Play the still water and quiet shoreline after the heat"><source src="media/atlas/ebb.mp4" type="video/mp4"></video><figcaption>Film / The ebb</figcaption></figure>
-          <figure class="archive-plate"><img src="media/atlas/shoreline.webp" alt="Black rocks and pale water under the last haze of dawn" width="1456" height="816" loading="lazy"><figcaption>A shore of cooled stone</figcaption></figure>
-          <figure class="archive-plate"><img src="media/atlas/cinders.webp" alt="A dull orange ember still visible through smoke across the tidal flats" width="1456" height="816" loading="lazy"><figcaption>Last light across the flats</figcaption></figure>
+        <div class="film-feed" aria-label="After films">
+          <figure class="film-screen">
+            <video controls playsinline preload="none" poster="media/atlas/ebb.webp" src="media/atlas/ebb.mp4" aria-label="The ebb"></video>
+            <figcaption aria-live="polite"><strong>The ebb</strong><span>Tide</span></figcaption>
+          </figure>
+          <div class="film-program"><h3>Film selection <small>08 films</small></h3>
+            <ol>
+              <li><a class="film-choice" href="media/atlas/ebb.mp4" aria-current="true">
+                <img src="media/atlas/ebb.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>The ebb</strong><small>Tide</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/last-light-over-the-flats.mp4">
+                <img src="media/films/last-light-over-the-flats.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Last light over the flats</strong><small>Tide</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/quiet.mp4">
+                <img src="media/quiet.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>The far shore</strong><small>Mooring</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/the-pale-sail.mp4">
+                <img src="media/films/the-pale-sail.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>The pale sail</strong><small>Mooring</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/the-dark-crescent.mp4">
+                <img src="media/films/the-dark-crescent.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>The dark crescent</strong><small>Mooring</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/mist-at-low-water.mp4">
+                <img src="media/films/mist-at-low-water.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Mist at low water</strong><small>Mooring</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/the-living-basin.mp4">
+                <img src="media/films/the-living-basin.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>The living basin</strong><small>Mooring</small></span>
+              </a></li>
+              <li><a class="film-choice" href="media/films/mineral-bloom.mp4">
+                <img src="media/films/mineral-bloom.webp" alt="" loading="lazy" width="128" height="76">
+                <span><strong>Mineral bloom</strong><small>Mooring</small></span>
+              </a></li>
+            </ol>
+          </div>
         </div>
+        <details class="film-stills"><summary>View 2 image plates</summary>
+          <div class="archive-grid">
+            <figure class="archive-plate"><img src="media/atlas/shoreline.webp" alt="Black rocks and pale water under the last haze of dawn" width="1456" height="816" loading="lazy"><figcaption>A shore of cooled stone</figcaption></figure>
+            <figure class="archive-plate"><img src="media/atlas/cinders.webp" alt="A dull orange ember still visible through smoke across the tidal flats" width="1456" height="816" loading="lazy"><figcaption>Last light across the flats</figcaption></figure>
+          </div>
+        </details>
       </div>
     </section>
   </main>

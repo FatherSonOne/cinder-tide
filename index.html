@@ -22,10 +22,13 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <picture class="hero-picture" aria-hidden="true">
-        <source media="(max-width: 650px)" srcset="media/mobile-inlet.webp">
-        <img src="media/inlet.webp" alt="" fetchpriority="high">
-      </picture>
+      <div class="hero-picture" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 650px)" srcset="media/mobile-inlet.webp">
+          <img src="media/inlet.webp" alt="" fetchpriority="high">
+        </picture>
+        <video class="inlet-loop" muted loop playsinline preload="none" tabindex="-1"></video>
+      </div>
       <div class="hero-shade"></div>
       <div class="hero-content wrap">
         <p class="eyebrow"><span class="line"></span>The Mooring</p>
