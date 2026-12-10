@@ -16,7 +16,7 @@
 .archive-wide > :nth-child(2) { grid-column: span 2; }
 .archive-wide > :nth-child(n + 3) { grid-column: span 3; }
 .archive-wide .archive-motion video { max-height: 620px; }
-.archive-shaft { background: radial-gradient(ellipse at 82% 38%, #332117, transparent 58%), var(--ground); }
+.archive-shaft { background: linear-gradient(var(--ground), transparent 22%), radial-gradient(ellipse at 82% 38%, #332117, transparent 58%), var(--ground); }
 .archive-shaft-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .archive-lookout { grid-column: span 2; align-self: end; }
 .archive-elevation { grid-column: 2 / 4; width: min(100%, 530px); justify-self: end; }

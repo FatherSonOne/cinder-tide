@@ -1,0 +1,43 @@
+/* Morph seams: sections meet along a soft tidal edge, never a straight line.
+   A .seam sits between two sections. Its edge rises into the section above, filled with
+   the ground of the section below (.seam-down falls the other way). seams.js passes
+   --seam-p (0 to 1) as the edge crosses the viewport, so the two layered tidal lines
+   slide against each other and the edge reshapes as you scroll. With reduced motion,
+   or without JavaScript, the edge rests at its midpoint. */
+.seam {
+  --seam-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 L0 41.6 L10 42.0 L20 42.2 L30 42.2 L40 42.0 L50 41.7 L60 41.4 L70 41.0 L80 40.7 L90 40.4 L100 40.3 L110 40.3 L120 40.3 L130 40.5 L140 40.8 L150 41.2 L160 41.5 L170 41.9 L180 42.3 L190 42.6 L200 42.8 L210 42.9 L220 42.9 L230 42.8 L240 42.7 L250 42.5 L260 42.3 L270 42.2 L280 42.1 L290 42.1 L300 42.3 L310 42.6 L320 43.1 L330 43.8 L340 44.7 L350 45.7 L360 46.9 L370 48.0 L380 49.2 L390 50.3 L400 51.2 L410 52.0 L420 52.4 L430 52.6 L440 52.4 L450 51.9 L460 51.0 L470 49.7 L480 48.1 L490 46.2 L500 44.2 L510 41.9 L520 39.6 L530 37.3 L540 35.1 L550 33.0 L560 31.1 L570 29.5 L580 28.2 L590 27.1 L600 26.4 L610 26.0 L620 25.8 L630 25.8 L640 26.0 L650 26.3 L660 26.6 L670 27.0 L680 27.3 L690 27.6 L700 27.7 L710 27.7 L720 27.7 L730 27.5 L740 27.2 L750 26.8 L760 26.5 L770 26.1 L780 25.7 L790 25.4 L800 25.2 L810 25.1 L820 25.1 L830 25.2 L840 25.3 L850 25.5 L860 25.7 L870 25.8 L880 25.9 L890 25.9 L900 25.7 L910 25.4 L920 24.9 L930 24.2 L940 23.3 L950 22.3 L960 21.1 L970 20.0 L980 18.8 L990 17.7 L1000 16.8 L1010 16.0 L1020 15.6 L1030 15.4 L1040 15.6 L1050 16.1 L1060 17.0 L1070 18.3 L1080 19.9 L1090 21.8 L1100 23.8 L1110 26.1 L1120 28.4 L1130 30.7 L1140 32.9 L1150 35.0 L1160 36.9 L1170 38.5 L1180 39.8 L1190 40.9 L1200 41.6 L1200 100 Z'/%3E%3C/svg%3E");
+  --seam-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 L0 53.0 L10 53.5 L20 53.7 L30 53.6 L40 53.3 L50 52.8 L60 51.9 L70 50.8 L80 49.4 L90 47.8 L100 46.0 L110 44.0 L120 42.0 L130 39.9 L140 37.9 L150 35.9 L160 34.0 L170 32.4 L180 31.0 L190 29.8 L200 28.9 L210 28.3 L220 28.0 L230 28.1 L240 28.4 L250 29.0 L260 29.9 L270 30.9 L280 32.1 L290 33.5 L300 34.9 L310 36.3 L320 37.6 L330 38.9 L340 40.1 L350 41.2 L360 42.1 L370 42.8 L380 43.4 L390 43.8 L400 44.1 L410 44.2 L420 44.3 L430 44.3 L440 44.2 L450 44.2 L460 44.2 L470 44.3 L480 44.5 L490 44.8 L500 45.2 L510 45.7 L520 46.4 L530 47.2 L540 48.0 L550 48.9 L560 49.9 L570 50.8 L580 51.7 L590 52.4 L600 53.0 L610 53.5 L620 53.7 L630 53.6 L640 53.3 L650 52.8 L660 51.9 L670 50.8 L680 49.4 L690 47.8 L700 46.0 L710 44.0 L720 42.0 L730 39.9 L740 37.9 L750 35.9 L760 34.0 L770 32.4 L780 31.0 L790 29.8 L800 28.9 L810 28.3 L820 28.0 L830 28.1 L840 28.4 L850 29.0 L860 29.9 L870 30.9 L880 32.1 L890 33.5 L900 34.9 L910 36.3 L920 37.6 L930 38.9 L940 40.1 L950 41.2 L960 42.1 L970 42.8 L980 43.4 L990 43.8 L1000 44.1 L1010 44.2 L1020 44.3 L1030 44.3 L1040 44.2 L1050 44.2 L1060 44.2 L1070 44.3 L1080 44.5 L1090 44.8 L1100 45.2 L1110 45.7 L1120 46.4 L1130 47.2 L1140 48.0 L1150 48.9 L1160 49.9 L1170 50.8 L1180 51.7 L1190 52.4 L1200 53.0 L1200 100 Z'/%3E%3C/svg%3E");
+  --seam-wa: min(1180px, 148vw);
+  --seam-wb: min(760px, 95vw);
+  --seam-p: .5;
+  --seam-h: clamp(76px, 15vh, 190px);
+  position: relative;
+  z-index: 4;
+  height: 0;
+  pointer-events: none;
+}
+.seam::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: var(--seam-h);
+  background: var(--seam-fill);
+  -webkit-mask-image: linear-gradient(transparent, #000 86%), var(--seam-a), var(--seam-b);
+  mask-image: linear-gradient(transparent, #000 86%), var(--seam-a), var(--seam-b);
+  -webkit-mask-repeat: no-repeat, repeat-x, repeat-x;
+  mask-repeat: no-repeat, repeat-x, repeat-x;
+  -webkit-mask-size: 100% 100%, var(--seam-wa) calc(58% + 30% * var(--seam-p)), var(--seam-wb) calc(84% - 26% * var(--seam-p));
+  mask-size: 100% 100%, var(--seam-wa) calc(58% + 30% * var(--seam-p)), var(--seam-wb) calc(84% - 26% * var(--seam-p));
+  -webkit-mask-position: 0 0, calc(var(--seam-p) * var(--seam-wa) * -.5) 100%, calc(var(--seam-p) * var(--seam-wb) * .6) 100%;
+  mask-position: 0 0, calc(var(--seam-p) * var(--seam-wa) * -.5) 100%, calc(var(--seam-p) * var(--seam-wb) * .6) 100%;
+  -webkit-mask-composite: source-in, source-over;
+  mask-composite: intersect, add, add;
+}
+.seam-down::before { bottom: auto; top: -1px; transform: scaleY(-1); }
+@media (max-width: 700px) { .seam { --seam-h: clamp(48px, 8svh, 84px); } }
+.seam-paper { --seam-fill: var(--paper); }
+.seam-palette { --seam-fill: #15100d; }
+.seam-footer { --seam-fill: #0c0a08; }
+.seam-shaft { --seam-fill: var(--ground); }
+.seam-debris { --seam-fill: #180e0a; }

@@ -196,7 +196,7 @@ figcaption { display: flex; justify-content: space-between; align-items: baselin
 .swatches li > span { font-size: clamp(.8rem, 1.34vw, 1.2rem); font-weight: 790; line-height: 1.1; }
 .swatches code { letter-spacing: .035em; }
 .palette-links { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 32px; }
-.footer { border-top: 1px solid #443226; background: #0c0a08; }
+.footer { background: #0c0a08; }
 .footer-inner { min-height: 95px; display: flex; align-items: center; justify-content: space-between; gap: 15px; }
 .footer-title { color: var(--dim); }
 
