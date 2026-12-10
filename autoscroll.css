@@ -1,0 +1,12 @@
+/* Autoscroll text link (autoscroll.js). The pause control only shows while it plays. */
+[data-autoscroll] { text-decoration: underline; text-decoration-color: var(--ember); text-underline-offset: .32em; white-space: nowrap; cursor: pointer; }
+[data-autoscroll][data-playing] { color: var(--ember); }
+[data-autoscroll][hidden], .autoscroll-pause[hidden] { display: none; }
+.autoscroll-pause {
+  position: fixed; z-index: 30; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  min-height: 44px; padding: 0 18px; border: 1px solid var(--ember); border-radius: 999px;
+  background: #120e0bf0; color: var(--paper); font: inherit; font-size: .78rem; letter-spacing: .04em; cursor: pointer;
+  box-shadow: 0 6px 24px #0007;
+}
+.autoscroll-pause:hover { color: var(--ember); }
+.autoscroll-pause:focus-visible, [data-autoscroll]:focus-visible { outline: 2px solid var(--ember); outline-offset: 4px; }
